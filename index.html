@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Ethical Decisions in Software Development</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Navigation Controls -->
+        <nav class="nav-controls">
+            <button class="nav-btn" id="prevBtn">‹</button>
+            <span class="slide-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">20</span>
+            </span>
+            <button class="nav-btn" id="nextBtn">›</button>
+            <div class="control-buttons">
+                <button class="control-btn" id="fullscreenBtn">⛶</button>
+                <button class="control-btn" id="notesBtn">📝</button>
+                <button class="control-btn" id="timerBtn">⏱</button>
+            </div>
+        </nav>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Timer Display -->
+        <div class="timer-display hidden" id="timerDisplay">00:00</div>
+
+        <!-- Slides Container -->
+        <div class="slides-container" id="slidesContainer">
+
+            <!-- Slide 1: Title Slide -->
+            <div class="slide active" data-slide="1">
+                <div class="slide-content title-slide">
+                    <h1 class="main-title">Ethical Decisions in Software Development</h1>
+                    <h2 class="subtitle">Module 6 - CS 4116</h2>
+                    <div class="course-info">
+                        <p>Social Issues & Professional Practice 1</p>
+                        <p class="presenter-name">Herald Carl Avila</p>
+			<p class="presenter-name">Lj Saldivar</p>
+			<p class="presenter-name">Kathlene Laresma</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Today's Journey -->
+            <div class="slide" data-slide="2">
+                <div class="slide-content">
+                    <h1>Today's Journey</h1>
+                    <div class="journey-roadmap">
+                        <div class="journey-item" data-reveal="1">
+                            <div class="journey-number">1</div>
+                            <h3>Ethics & Quality</h3>
+                        </div>
+                        <div class="journey-item" data-reveal="2">
+                            <div class="journey-number">2</div>
+                            <h3>Development Approaches</h3>
+                        </div>
+                        <div class="journey-item" data-reveal="3">
+                            <div class="journey-number">3</div>
+                            <h3>Safety & Risk</h3>
+                        </div>
+                        <div class="journey-item" data-reveal="4">
+                            <div class="journey-number">4</div>
+                            <h3>Standards & Best Practices</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: The Power of Code -->
+            <div class="slide" data-slide="3">
+                <div class="slide-content centered">
+                    <div class="power-visual">
+                        <div class="code-icon">{ }</div>
+                        <div class="impact-stat" data-reveal="1">
+                            <h2>Small team → Millions of users</h2>
+                        </div>
+                        <div class="ethical-question" data-reveal="2">
+                            <h3>What's our responsibility?</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Software Quality Defined -->
+            <div class="slide" data-slide="4">
+                <div class="slide-content">
+                    <h1>Software Quality Defined</h1>
+                    <div class="quality-definition" data-reveal="1">
+                        <p class="definition-text">"The degree to which software meets specified requirements and user expectations"</p>
+                    </div>
+                    <div class="quality-grid">
+                        <div class="quality-item" data-reveal="2">
+                            <div class="quality-icon">🎯</div>
+                            <h3>Easy to use</h3>
+                        </div>
+                        <div class="quality-item" data-reveal="3">
+                            <div class="quality-icon">⚡</div>
+                            <h3>Fast performance</h3>
+                        </div>
+                        <div class="quality-item" data-reveal="4">
+                            <div class="quality-icon">✓</div>
+                            <h3>Meets requirements</h3>
+                        </div>
+                        <div class="quality-item" data-reveal="5">
+                            <div class="quality-icon">🛡️</div>
+                            <h3>Safe & reliable</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Where Quality Matters Most -->
+            <div class="slide" data-slide="5">
+                <div class="slide-content">
+                    <h1>Where Quality Matters Most</h1>
+                    <div class="critical-systems">
+                        <div class="system-item" data-reveal="1">
+                            <div class="system-icon">✈️</div>
+                            <h3>Air traffic control</h3>
+                        </div>
+                        <div class="system-item" data-reveal="2">
+                            <div class="system-icon">⚛️</div>
+                            <h3>Nuclear power</h3>
+                        </div>
+                        <div class="system-item" data-reveal="3">
+                            <div class="system-icon">🏥</div>
+                            <h3>Medical devices</h3>
+                        </div>
+                        <div class="system-item" data-reveal="4">
+                            <div class="system-icon">🚗</div>
+                            <h3>Automotive safety</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: The Defect Reality -->
+            <div class="slide" data-slide="6">
+                <div class="slide-content">
+                    <h1>The Defect Reality</h1>
+                    <div class="defect-stats">
+                        <div class="stat-item" data-reveal="1">
+                            <div class="stat-number">0.29</div>
+                            <p>defects per 1000 lines<br><strong>Open source</strong></p>
+                        </div>
+                        <div class="stat-item" data-reveal="2">
+                            <div class="stat-number">0.5</div>
+                            <p>defects per 1000 lines<br><strong>Microsoft release</strong></p>
+                        </div>
+                        <div class="stat-item shocking" data-reveal="3">
+                            <div class="stat-number">25,000</div>
+                            <p>defects at launch<br><strong>Windows 10</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: The Central Dilemma -->
+            <div class="slide" data-slide="7">
+                <div class="slide-content centered">
+                    <div class="dilemma-quote">
+                        <blockquote data-reveal="1">
+                            "How much should we invest in quality vs. speed to market?"
+                        </blockquote>
+                        <div class="balance-visual" data-reveal="2">
+                            <div class="balance-scale">
+                                <div class="scale-side">Quality</div>
+                                <div class="scale-pivot">⚖️</div>
+                                <div class="scale-side">Speed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Time Pressure Challenge -->
+            <div class="slide" data-slide="8">
+                <div class="slide-content">
+                    <h1>Time Pressure Challenge</h1>
+                    <div class="pressure-timeline">
+                        <div class="pressure-item" data-reveal="1">
+                            <div class="pressure-icon">🏃</div>
+                            <h3>Beat competition</h3>
+                        </div>
+                        <div class="pressure-item" data-reveal="2">
+                            <div class="pressure-icon">💰</div>
+                            <h3>Generate revenue</h3>
+                        </div>
+                        <div class="pressure-item" data-reveal="3">
+                            <div class="pressure-icon">📊</div>
+                            <h3>Meet quarterly targets</h3>
+                        </div>
+                    </div>
+                    <div class="result-tension" data-reveal="4">
+                        <h2>Result: Quality vs. Speed tension</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Development Methodologies -->
+            <div class="slide" data-slide="9">
+                <div class="slide-content">
+                    <h1>Development Methodologies</h1>
+                    <div class="methodology-comparison">
+                        <div class="methodology-side" data-reveal="1">
+                            <h2>Waterfall</h2>
+                            <div class="waterfall-flow">
+                                <div class="flow-step">Requirements</div>
+                                <div class="flow-arrow">↓</div>
+                                <div class="flow-step">Design</div>
+                                <div class="flow-arrow">↓</div>
+                                <div class="flow-step">Implementation</div>
+                                <div class="flow-arrow">↓</div>
+                                <div class="flow-step">Testing</div>
+                            </div>
+                        </div>
+                        <div class="methodology-side" data-reveal="2">
+                            <h2>Agile</h2>
+                            <div class="agile-cycle">
+                                <div class="cycle-center">Sprint</div>
+                                <div class="cycle-items">
+                                    <div class="cycle-item">Plan</div>
+                                    <div class="cycle-item">Code</div>
+                                    <div class="cycle-item">Test</div>
+                                    <div class="cycle-item">Review</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Agile Values -->
+            <div class="slide" data-slide="10">
+                <div class="slide-content">
+                    <h1>Agile Values</h1>
+                    <div class="agile-values">
+                        <div class="value-item" data-reveal="1">
+                            <strong>Individuals</strong> > Processes
+                        </div>
+                        <div class="value-item" data-reveal="2">
+                            <strong>Working software</strong> > Documentation
+                        </div>
+                        <div class="value-item" data-reveal="3">
+                            <strong>Customer collaboration</strong> > Contracts
+                        </div>
+                        <div class="value-item" data-reveal="4">
+                            <strong>Responding to change</strong> > Plans
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Testing Approaches -->
+            <div class="slide" data-slide="11">
+                <div class="slide-content">
+                    <h1>Testing Approaches</h1>
+                    <div class="testing-grid">
+                        <div class="testing-item" data-reveal="1">
+                            <h3>Black-box</h3>
+                            <div class="testing-visual">
+                                Input → [?] → Output
+                            </div>
+                        </div>
+                        <div class="testing-item" data-reveal="2">
+                            <h3>White-box</h3>
+                            <div class="testing-visual">
+                                Input → [Code] → Output
+                            </div>
+                        </div>
+                        <div class="testing-item" data-reveal="3">
+                            <h3>Static</h3>
+                            <div class="testing-visual">
+                                Code review without execution
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12: Cost of Late Detection -->
+            <div class="slide" data-slide="12">
+                <div class="slide-content centered">
+                    <div class="cost-impact">
+                        <div class="cost-multiplier" data-reveal="1">
+                            <h1 class="big-number">100x</h1>
+                            <h2>MORE EXPENSIVE</h2>
+                        </div>
+                        <div class="cost-comparison" data-reveal="2">
+                            <div class="cost-side">
+                                <h3>Early detection</h3>
+                                <div class="cost-visual">$</div>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="cost-side">
+                                <h3>Post-release fixes</h3>
+                                <div class="cost-visual expensive">$$$$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 13: CMMI Maturity Ladder -->
+            <div class="slide" data-slide="13">
+                <div class="slide-content">
+                    <h1>CMMI Maturity Ladder</h1>
+                    <div class="cmmi-pyramid">
+                        <div class="cmmi-level level-5" data-reveal="1">
+                            <div class="level-number">5</div>
+                            <div class="level-info">
+                                <h3>Optimizing</h3>
+                                <p>Continuous improvement</p>
+                            </div>
+                        </div>
+                        <div class="cmmi-level level-4" data-reveal="2">
+                            <div class="level-number">4</div>
+                            <div class="level-info">
+                                <h3>Quantitatively Managed</h3>
+                                <p>Quantitative objectives set</p>
+                            </div>
+                        </div>
+                        <div class="cmmi-level level-3" data-reveal="3">
+                            <div class="level-number">3</div>
+                            <div class="level-info">
+                                <h3>Defined</h3>
+                                <p>Well characterized processes</p>
+                            </div>
+                        </div>
+                        <div class="cmmi-level level-2" data-reveal="4">
+                            <div class="level-number">2</div>
+                            <div class="level-info">
+                                <h3>Managed</h3>
+                                <p>Requirements managed, planned</p>
+                            </div>
+                        </div>
+                        <div class="cmmi-level level-1" data-reveal="5">
+                            <div class="level-number">1</div>
+                            <div class="level-info">
+                                <h3>Initial</h3>
+                                <p>Chaotic, unpredictable</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14: Reality Check -->
+            <div class="slide" data-slide="14">
+                <div class="slide-content centered">
+                    <div class="reality-stat">
+                        <div class="stat-highlight" data-reveal="1">
+                            <h1 class="big-number">Only 11%</h1>
+                            <h2>achieve high maturity (Level 4-5)</h2>
+                        </div>
+                        <div class="reflection-question" data-reveal="2">
+                            <h3>Where does your organization stand?</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 15: When Failure Kills -->
+            <div class="slide" data-slide="15">
+                <div class="slide-content">
+                    <h1>When Failure Kills</h1>
+                    <div class="safety-critical">
+                        <div class="definition" data-reveal="1">
+                            <h2>Safety-critical systems</h2>
+                            <p>Systems where failure can result in loss of life, injury, or environmental damage</p>
+                        </div>
+                        <div class="stakes" data-reveal="2">
+                            <div class="stakes-icon">⚠️</div>
+                            <h3>Human lives at stake</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 16: Real Disasters -->
+            <div class="slide" data-slide="16">
+                <div class="slide-content">
+                    <h1>Real Disasters</h1>
+                    <div class="disaster-cases">
+                        <div class="case-study" data-reveal="1">
+                            <h3>Toyota</h3>
+                            <p>Uncontrollable acceleration</p>
+                            <div class="case-cost">$3 billion in recalls</div>
+                        </div>
+                        <div class="case-study" data-reveal="2">
+                            <h3>Medical devices</h3>
+                            <p>Neonatal ventilator software</p>
+                            <div class="case-cost">Patient safety at risk</div>
+                        </div>
+                        <div class="case-study" data-reveal="3">
+                            <h3>General Motors</h3>
+                            <p>Airbag software defects</p>
+                            <div class="case-cost">4.3M vehicle recalls</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 17: Risk Management Formula -->
+            <div class="slide" data-slide="17">
+                <div class="slide-content centered">
+                    <h1>Risk Management Formula</h1>
+                    <div class="risk-formulas">
+                        <div class="formula" data-reveal="1">
+                            <h2>Risk = Probability × Impact</h2>
+                        </div>
+                        <div class="formula" data-reveal="2">
+                            <h2>ALE = ARO × SLE</h2>
+                            <p><em>Annual Loss Expectancy = Annual Rate of Occurrence × Single Loss Expectancy</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 18: Risk Strategies -->
+            <div class="slide" data-slide="18">
+                <div class="slide-content">
+                    <h1>Risk Strategies</h1>
+                    <div class="risk-quadrants">
+                        <div class="quadrant" data-reveal="1">
+                            <h3>Accept</h3>
+                            <p>Cost of avoiding > potential loss</p>
+                        </div>
+                        <div class="quadrant" data-reveal="2">
+                            <h3>Avoid</h3>
+                            <p>Eliminate the vulnerability</p>
+                        </div>
+                        <div class="quadrant" data-reveal="3">
+                            <h3>Mitigate</h3>
+                            <p>Reduce likelihood or impact</p>
+                        </div>
+                        <div class="quadrant" data-reveal="4">
+                            <h3>Transfer</h3>
+                            <p>Insurance or outsourcing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 19: Quality Standards -->
+            <div class="slide" data-slide="19">
+                <div class="slide-content">
+                    <h1>Quality Standards</h1>
+                    <div class="standards-frameworks">
+                        <div class="framework" data-reveal="1">
+                            <div class="framework-badge">ISO 9001</div>
+                            <h3>Global standard</h3>
+                            <p>1.5M+ organizations certified</p>
+                        </div>
+                        <div class="framework" data-reveal="2">
+                            <div class="framework-badge">FMEA</div>
+                            <h3>Risk analysis method</h3>
+                            <p>Failure Mode & Effects Analysis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 20: Your Ethical Responsibility -->
+            <div class="slide" data-slide="20">
+                <div class="slide-content centered">
+                    <h1>Your Ethical Responsibility</h1>
+                    <div class="closing-messages">
+                        <div class="responsibility-item" data-reveal="1">
+                            <h2>Code with conscience</h2>
+                        </div>
+                        <div class="responsibility-item" data-reveal="2">
+                            <h2>Quality is not optional</h2>
+                        </div>
+                        <div class="responsibility-item" data-reveal="3">
+                            <h2>Lives depend on your decisions</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Speaker Notes Panel -->
+        <div class="speaker-notes hidden" id="speakerNotes">
+            <div class="notes-content">
+                <h3>Speaker Notes</h3>
+                <div class="notes-text" id="notesText">
+                    Welcome to Module 6 on Ethical Decisions in Software Development. Today we'll explore the critical balance between quality and speed in software development.
+                </div>
+            </div>
+        </div>
+
+        <!-- Polling Modal -->
+        <div class="modal hidden" id="pollingModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Quick Poll</h2>
+                    <button class="modal-close" id="closePoll">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="poll-question" id="pollQuestion">
+                        What CMMI level do you think your organization is at?
+                    </div>
+                    <div class="poll-options">
+                        <button class="poll-option" data-option="1">Level 1 - Initial</button>
+                        <button class="poll-option" data-option="2">Level 2 - Managed</button>
+                        <button class="poll-option" data-option="3">Level 3 - Defined</button>
+                        <button class="poll-option" data-option="4">Level 4 - Quantitatively Managed</button>
+                        <button class="poll-option" data-option="5">Level 5 - Optimizing</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
